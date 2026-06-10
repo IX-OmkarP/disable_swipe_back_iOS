@@ -1,0 +1,43 @@
+# .NET / MSBuild
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.userprefs
+
+# NuGet
+packages/
+*.nupkg
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+
+# Rider / JetBrains
+.idea/
+*.sln.iml
+
+# Visual Studio Code
+.vscode/
+
+# Xamarin / MAUI
+*.ipa
+*.apk
+*.aab
+*.dSYM/
+*.xcarchive
+
+# iOS
+*.mobileprovision
+*.certSigningRequest
+*.p12
+*.cer
+
+# Android
+local.properties

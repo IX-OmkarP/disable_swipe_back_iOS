@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="disable_swipe_back_iOS.ImageEditorScreen"
+             Title="Draw on Image">
+
+    <Grid>
+
+        <Image Source="dotnet_bot.png"
+               Aspect="AspectFill" />
+
+        <toolkit:DrawingView IsMultiLineModeEnabled="true"
+                             ShouldClearOnFinish="false"
+                             LineColor="Red"
+                             LineWidth="4"
+                             BackgroundColor="Transparent"
+                             HorizontalOptions="Fill"
+                             VerticalOptions="Fill" />
+
+    </Grid>
+
+</ContentPage>
