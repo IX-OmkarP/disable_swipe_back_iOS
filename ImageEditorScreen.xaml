@@ -3,7 +3,28 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="disable_swipe_back_iOS.ImageEditorScreen"
-             Title="Draw on Image">
+             Title="Image Editor">
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsVisible="False" />
+    </Shell.BackButtonBehavior>
+
+    <NavigationPage.TitleView>
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+            <Button Grid.Column="0"
+                    Text="‹"
+                    FontSize="17"
+                    BackgroundColor="Transparent"
+                    TextColor="{AppThemeBinding Light=Blue, Dark=SkyBlue}"
+                    Padding="0"
+                    Clicked="OnBackClicked" />
+            <Label Grid.Column="1"
+                   Text="Image Editor"
+                   FontSize="17"
+                   FontAttributes="Bold"
+                   VerticalTextAlignment="Center" />
+        </Grid>
+    </NavigationPage.TitleView>
 
     <Grid>
 

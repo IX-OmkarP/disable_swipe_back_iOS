@@ -5,6 +5,27 @@
              x:Class="disable_swipe_back_iOS.SignatureScreen"
              Title="Signature">
 
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsVisible="False" />
+    </Shell.BackButtonBehavior>
+
+    <NavigationPage.TitleView>
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+            <Button Grid.Column="0"
+                    Text="‹"
+                    FontSize="17"
+                    BackgroundColor="Transparent"
+                    TextColor="{AppThemeBinding Light=Blue, Dark=SkyBlue}"
+                    Padding="0"
+                    Clicked="OnBackClicked" />
+            <Label Grid.Column="1"
+                   Text="Signature"
+                   FontSize="17"
+                   FontAttributes="Bold"
+                   VerticalTextAlignment="Center" />
+        </Grid>
+    </NavigationPage.TitleView>
+
     <Grid RowDefinitions="Auto,*,Auto" Padding="16" RowSpacing="10">
 
         <Label Grid.Row="0"

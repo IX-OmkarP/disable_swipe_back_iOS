@@ -7,33 +7,22 @@ public partial class SignatureScreen : ContentPage
         InitializeComponent();
     }
 
-    protected override void OnAppearing()
-    {
-        base.OnAppearing();
-#if IOS
-        SetSwipeBack(false);
-#endif
-    }
-
-    protected override void OnDisappearing()
-    {
-        base.OnDisappearing();
-#if IOS
-        SetSwipeBack(true);
-#endif
-    }
-
-#if IOS
-    private void SetSwipeBack(bool enabled)
-    {
-        var vc = Platform.GetCurrentUIViewController();
-        if (vc?.NavigationController?.InteractivePopGestureRecognizer != null)
-            vc.NavigationController.InteractivePopGestureRecognizer.Enabled = enabled;
-    }
-#endif
-
     private void OnClearClicked(object sender, EventArgs e)
     {
         SignatureDrawingView.Lines.Clear();
+    }
+
+    private async void OnBackClicked(object sender, EventArgs e)
+    {
+        bool confirmed = await DisplayAlert("Leave Page", "Are you sure you want to leave this page?", "Yes", "No");
+        if (confirmed)
+            await Navigation.PopModalAsync();
+    }
+
+    // Android hardware back button on the modal page
+    protected override bool OnBackButtonPressed()
+    {
+        OnBackClicked(this, EventArgs.Empty);
+        return true;
     }
 }

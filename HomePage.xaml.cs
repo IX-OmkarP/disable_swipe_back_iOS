@@ -9,11 +9,11 @@ public partial class HomePage : ContentPage
 
     private async void OnSignatureScreenClicked(object sender, EventArgs e)
     {
-        await Navigation.PushAsync(new SignatureScreen());
+        await Navigation.PushModalAsync(new NavigationPage(new SignatureScreen()));
     }
 
     private async void OnImageEditorScreenClicked(object sender, EventArgs e)
     {
-        await Navigation.PushAsync(new ImageEditorScreen());
+        await Navigation.PushModalAsync(new NavigationPage(new ImageEditorScreen()));
     }
 }

@@ -17,13 +17,6 @@ public static class MauiProgram
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
             });
 
-        builder.ConfigureMauiHandlers(handlers =>
-        {
-#if IOS
-            handlers.AddHandler(typeof(NavigationPage), typeof(disable_swipe_back_iOS.Platforms.iOS.Renderers.CustomNavigationRenderer));
-#endif
-        });
-
 #if DEBUG
         builder.Logging.AddDebug();
 #endif

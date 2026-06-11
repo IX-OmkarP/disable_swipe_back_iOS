@@ -7,28 +7,17 @@ public partial class ImageEditorScreen : ContentPage
         InitializeComponent();
     }
 
-    protected override void OnAppearing()
+    private async void OnBackClicked(object sender, EventArgs e)
     {
-        base.OnAppearing();
-#if IOS
-        SetSwipeBack(false);
-#endif
+        bool confirmed = await DisplayAlert("Leave Page", "Are you sure you want to leave this page?", "Yes", "No");
+        if (confirmed)
+            await Navigation.PopModalAsync();
     }
 
-    protected override void OnDisappearing()
+    // Android hardware back button on the modal page
+    protected override bool OnBackButtonPressed()
     {
-        base.OnDisappearing();
-#if IOS
-        SetSwipeBack(true);
-#endif
+        OnBackClicked(this, EventArgs.Empty);
+        return true;
     }
-
-#if IOS
-    private void SetSwipeBack(bool enabled)
-    {
-        var vc = Platform.GetCurrentUIViewController();
-        if (vc?.NavigationController?.InteractivePopGestureRecognizer != null)
-            vc.NavigationController.InteractivePopGestureRecognizer.Enabled = enabled;
-    }
-#endif
 }
